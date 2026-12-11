@@ -3,414 +3,209 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Para minha Nicole </title>
+  <title>Para minha Nicole</title>
   <style>
     * {
       box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at top, #1b1542 0%, #090718 65%, #04030b 100%);
+      background: #0b091a;
       color: #fff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      overflow-x: hidden;
+      font-family: Arial, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 24px 16px;
-      position: relative;
-    }
-
-    #ceu {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .envelope-box {
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.35s ease, opacity 0.35s ease;
       padding: 20px;
-    }
-
-    .envelope-box:active {
-      transform: scale(0.96);
-    }
-
-    .envelope-box.escondido {
-      display: none;
-    }
-
-    .envelope {
-      width: 170px;
-      height: 115px;
-      margin: 0 auto 20px;
-      background: linear-gradient(145deg, #ff5e99, #c83771);
-      border-radius: 14px;
-      position: relative;
-      box-shadow: 0 14px 35px rgba(255, 94, 153, 0.35);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      animation: flutuar 2.8s ease-in-out infinite;
-    }
-
-    .envelope::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      border-left: 85px solid transparent;
-      border-right: 85px solid transparent;
-      border-top: 62px solid #ff85b3;
-      border-radius: 14px 14px 0 0;
-    }
-
-    .selo {
-      position: relative;
-      z-index: 2;
-      margin-top: 22px;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: #fff0f6;
-      color: #d6286c;
-      font-size: 22px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-    }
-
-    .titulo-convite {
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin: 0 0 8px;
-      letter-spacing: 0.3px;
-    }
-
-    .subtitulo-convite {
-      font-size: 0.95rem;
-      color: #d8d2ff;
-      margin: 0;
+      overflow-x: hidden;
     }
 
     .carta {
-      display: none;
       width: 100%;
-      background: rgba(20, 16, 48, 0.84);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 24px;
-      padding: 28px 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-      animation: surgir 0.7s ease forwards;
+      max-width: 420px;
+      background: #171330;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 24px 20px;
+      line-height: 1.65;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
     }
 
-    .carta.aberta {
-      display: block;
-    }
-
-    .topo-planetas {
-      text-align: center;
-      font-size: 1.5rem;
-      letter-spacing: 6px;
-      margin-bottom: 12px;
-    }
-
-    .cabecalho-carta {
-      text-align: center;
-      font-size: 1.4rem;
-      font-weight: 700;
+    .carta h2 {
+      margin-top: 0;
       color: #ff9ec4;
-      margin: 0 0 18px;
-    }
-
-    .mensagem {
-      font-size: 1.04rem;
-      line-height: 1.72;
-      color: #f6f4ff;
-      margin: 0 0 16px;
-      text-align: left;
+      font-size: 1.35rem;
     }
 
     .assinatura {
-      margin-top: 22px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      margin-top: 20px;
       text-align: right;
-      font-size: 1.05rem;
+      font-weight: bold;
       color: #ffd6e7;
     }
 
-    .assinatura strong {
-      display: block;
-      font-size: 1.25rem;
-      color: #ffffff;
-      margin-top: 4px;
-    }
-
-    .botao-amor {
-      margin-top: 22px;
+    .rasgar-area {
+      position: relative;
       width: 100%;
-      border: none;
+      max-width: 420px;
+      height: 240px;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .rasgar-area.escondido {
+      display: none;
+    }
+
+    .metade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #ff5e99, #b8326a);
       border-radius: 16px;
-      padding: 15px 18px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #fff;
-      background: linear-gradient(135deg, #ff4d8d, #9b5de5);
-      box-shadow: 0 10px 25px rgba(255, 77, 141, 0.35);
-      cursor: pointer;
-      transition: transform 0.2s ease;
-    }
-
-    .botao-amor:active {
-      transform: scale(0.97);
-    }
-
-    .resposta-extra {
-      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       text-align: center;
-      font-size: 0.98rem;
-      color: #ffe3f0;
-      min-height: 24px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(255, 94, 153, 0.3);
+      transition: transform 0.45s ease, opacity 0.45s ease;
     }
 
-    @keyframes flutuar {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
+    .metade-esq {
+      clip-path: polygon(0 0, 52% 0, 48% 25%, 53% 50%, 47% 75%, 52% 100%, 0 100%);
     }
 
-    @keyframes surgir {
-      from {
-        opacity: 0;
-        transform: translateY(22px) scale(0.97);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+    .metade-dir {
+      clip-path: polygon(52% 0, 100% 0, 100% 100%, 52% 100%, 47% 75%, 53% 50%, 48% 25%);
+    }
+
+    .rasgar-area.rasgado .metade-esq {
+      transform: translateX(-110%) rotate(-12deg);
+      opacity: 0;
+    }
+
+    .rasgar-area.rasgado .metade-dir {
+      transform: translateX(110%) rotate(12deg);
+      opacity: 0;
+    }
+
+    .dica {
+      font-size: 0.92rem;
+      margin-top: 8px;
+      color: #ffe8f1;
+    }
+
+    .barra-rasgo {
+      width: 180px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 99px;
+      margin-top: 14px;
+      overflow: hidden;
+    }
+
+    .progresso-rasgo {
+      width: 0%;
+      height: 100%;
+      background: #fff;
+      transition: width 0.08s linear;
+    }
+
+    .escondido {
+      display: none;
     }
   </style>
 </head>
 <body>
-  <canvas id="ceu"></canvas>
 
-  <main class="container">
-    <section class="envelope-box" id="envelopeBox" onclick="abrirCarta()">
-      <div class="envelope">
-        <div class="selo">🪐</div>
-      </div>
-      <h1 class="titulo-convite">Uma surpresa para Nicole ✨</h1>
-      <p class="subtitulo-convite">Toque no envelope para abrir</p>
-    </section>
+  <div class="rasgar-area" id="rasgarArea">
+    <div class="metade metade-esq">
+      <strong>Convite para minha Nicole</strong>
+      <span class="dica">Arraste o dedo ou o mouse para rasgar</span>
+      <div class="barra-rasgo"><div class="progresso-rasgo" id="progresso"></div></div>
+    </div>
+    <div class="metade metade-dir">
+      <strong>Convite para minha Nicole</strong>
+      <span class="dica">Arraste o dedo ou o mouse para rasgar</span>
+      <div class="barra-rasgo"><div class="progresso-rasgo" id="progresso2"></div></div>
+    </div>
+  </div>
 
-    <article class="carta" id="carta">
-      <div class="topo-planetas">🌙 🪐 ✨ 🌍 💫</div>
-      <h2 class="cabecalho-carta">Oi, Nicole 💖</h2>
-
-      <p class="mensagem">
-        Oi, Nicole, eu te amo demais! Você é a minha vida, eu me sinto sempre muito bem do seu lado, e é com você que eu quero passar toda a minha vida junto.
-      </p>
-
-      <p class="mensagem">
-        Eu quero ter nossa casa, nossas coisas e viajar muito com você — quero realizar todos os nossos sonhos e, claro, estar presente do seu lado sempre, sendo seu parceiro em tudo que você precisar.
-      </p>
-
-      <p class="mensagem">
-        Você é a mulher mais inteligente e mais linda do universo 🌌🪐🌙✨🌍 — sempre vai ser a minha maior prioridade. Obrigado por sempre estar comigo, eu te amo muito &lt;3
-      </p>
-
-      <div class="assinatura">
-        Com todo o meu amor,
-        <strong>Rickson 🪐💖</strong>
-      </div>
-
-      <button class="botao-amor" id="btnAmor" onclick="celebrarAmor()">
-        Eu também te amo 🪐💖
-      </button>
-      <div class="resposta-extra" id="respostaExtra"></div>
-    </article>
-  </main>
+  <div class="carta escondido" id="carta">
+    <h2>Oi, minha Nicole</h2>
+    <p>
+      Oi, minha Nicole, eu te amo demais, você é a minha vida eu me sinto sempre muito bem do seu lado, voce é quem eu quero passar toda a minha vida junto, eu quero ter nossa casa nossas coisas e viajar muito com voce quero realizar todos os nossos sonhos e claro quero estar presente do seu lado sempre sendo seu parceiro em tudo que voce precisar vc é a mulher mais inteligente e mais linda do universo 🌌 🪐🌙✨🌍 vc sempre vai ser a minha maior prioridade obrigado por sempre estar comigo eu te amo muito &lt;3
+    </p>
+    <div class="assinatura">— Rickson</div>
+  </div>
 
   <script>
-    const canvas = document.getElementById("ceu");
-    const ctx = canvas.getContext("2d");
+    var area = document.getElementById("rasgarArea");
+    var carta = document.getElementById("carta");
+    var prog1 = document.getElementById("progresso");
+    var prog2 = document.getElementById("progresso2");
 
-    let largura = 0;
-    let altura = 0;
-    let estrelas = [];
-    let cadentes = [];
-    let particulas = [];
+    var segurando = false;
+    var ultimoX = null;
+    var forcaRasgo = 0;
+    var abriu = false;
 
-    const simbolos = ["💖", "💕", "🪐", "🌙", "✨", "🌍", "💫", "❤️"];
+    function atualizarRasgo(clientX) {
+      if (abriu) return;
+      if (ultimoX !== null) {
+        var delta = Math.abs(clientX - ultimoX);
+        forcaRasgo += delta * 0.45;
+        if (forcaRasgo > 100) forcaRasgo = 100;
+        prog1.style.width = forcaRasgo + "%";
+        prog2.style.width = forcaRasgo + "%";
 
-    function ajustarTamanho() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      largura = window.innerWidth;
-      altura = window.innerHeight;
-      canvas.width = largura * dpr;
-      canvas.height = altura * dpr;
-      canvas.style.width = largura + "px";
-      canvas.style.height = altura + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const quantidade = Math.min(130, Math.floor((largura * altura) / 6500));
-      estrelas = [];
-      for (let i = 0; i < quantidade; i++) {
-        estrelas.push({
-          x: Math.random() * largura,
-          y: Math.random() * altura,
-          raio: Math.random() * 1.8 + 0.5,
-          brilho: Math.random() * Math.PI * 2,
-          velocidadeBrilho: Math.random() * 0.03 + 0.01
-        });
-      }
-    }
-
-    function criarEstrelaCadente() {
-      cadentes.push({
-        x: Math.random() * largura * 0.8,
-        y: Math.random() * altura * 0.35,
-        vx: Math.random() * 5 + 5,
-        vy: Math.random() * 2.5 + 2.5,
-        vida: 1
-      });
-    }
-
-    function criarParticula(x, y, explosao = false) {
-      const angulo = Math.random() * Math.PI * 2;
-      const forca = explosao ? Math.random() * 5 + 2 : Math.random() * 1.5 + 0.8;
-      particulas.push({
-        x: x,
-        y: y,
-        vx: Math.cos(angulo) * forca,
-        vy: explosao ? Math.sin(angulo) * forca - 2 : -(Math.random() * 1.8 + 1.2),
-        tamanho: explosao ? Math.random() * 10 + 18 : Math.random() * 8 + 15,
-        simbolo: simbolos[Math.floor(Math.random() * simbolos.length)],
-        alfa: 1,
-        queda: explosao ? 0.12 : -0.01
-      });
-    }
-
-    function abrirCarta() {
-      const box = document.getElementById("envelopeBox");
-      const carta = document.getElementById("carta");
-      box.classList.add("escondido");
-      carta.classList.add("aberta");
-
-      for (let i = 0; i < 24; i++) {
-        criarParticula(largura / 2, altura / 2, true);
-      }
-    }
-
-    function celebrarAmor() {
-      const btn = document.getElementById("btnAmor");
-      const ret = btn.getBoundingClientRect();
-      const centroX = ret.left + ret.width / 2;
-      const centroY = ret.top + ret.height / 2;
-
-      for (let i = 0; i < 32; i++) {
-        criarParticula(centroX, centroY, true);
-      }
-
-      document.getElementById("respostaExtra").textContent =
-        "Nosso universo juntos está só começando, Nicole 🪐✨💖";
-    }
-
-    function desenhar() {
-      ctx.clearRect(0, 0, largura, altura);
-
-      for (let i = 0; i < estrelas.length; i++) {
-        const s = estrelas[i];
-        s.brilho += s.velocidadeBrilho;
-        const opacidade = 0.35 + (Math.sin(s.brilho) + 1) * 0.32;
-
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.raio, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(255, 255, 255, " + opacidade.toFixed(2) + ")";
-        ctx.fill();
-      }
-
-      if (Math.random() < 0.008 && cadentes.length < 3) {
-        criarEstrelaCadente();
-      }
-
-      const novasCadentes = [];
-      for (let i = 0; i < cadentes.length; i++) {
-        const c = cadentes[i];
-        c.x += c.vx;
-        c.y += c.vy;
-        c.vida -= 0.022;
-
-        if (c.vida > 0) {
-          ctx.save();
-          ctx.strokeStyle = "rgba(255, 230, 250, " + c.vida.toFixed(2) + ")";
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(c.x, c.y);
-          ctx.lineTo(c.x - c.vx * 5, c.y - c.vy * 5);
-          ctx.stroke();
-          ctx.restore();
-          novasCadentes.push(c);
+        if (forcaRasgo >= 100) {
+          abriu = true;
+          area.classList.add("rasgado");
+          setTimeout(function() {
+            area.classList.add("escondido");
+            carta.classList.remove("escondido");
+          }, 420);
         }
       }
-      cadentes = novasCadentes;
-
-      const novasParticulas = [];
-      for (let i = 0; i < particulas.length; i++) {
-        const p = particulas[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += p.queda;
-        p.alfa -= 0.015;
-
-        if (p.alfa > 0) {
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, p.alfa);
-          ctx.font = p.tamanho + "px -apple-system, BlinkMacSystemFont, sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(p.simbolo, p.x, p.y);
-          ctx.restore();
-          novasParticulas.push(p);
-        }
-      }
-      particulas = novasParticulas;
-
-      requestAnimationFrame(desenhar);
+      ultimoX = clientX;
     }
 
-    window.addEventListener("pointerdown", function (e) {
-      if (e.target.closest("button")) {
-        return;
-      }
-      criarParticula(e.clientX, e.clientY, false);
+    area.addEventListener("pointerdown", function(e) {
+      segurando = true;
+      ultimoX = e.clientX;
     });
 
-    window.addEventListener("resize", ajustarTamanho);
-    window.addEventListener("load", function () {
-      ajustarTamanho();
-      desenhar();
+    window.addEventListener("pointermove", function(e) {
+      if (!segurando) return;
+      atualizarRasgo(e.clientX);
+    });
+
+    window.addEventListener("pointerup", function() {
+      segurando = false;
+      ultimoX = null;
+    });
+
+    area.addEventListener("click", function() {
+      if (abriu) return;
+      forcaRasgo += 35;
+      if (forcaRasgo > 100) forcaRasgo = 100;
+      prog1.style.width = forcaRasgo + "%";
+      prog2.style.width = forcaRasgo + "%";
+      if (forcaRasgo >= 100) {
+        abriu = true;
+        area.classList.add("rasgado");
+        setTimeout(function() {
+          area.classList.add("escondido");
+          carta.classList.remove("escondido");
+        }, 420);
+      }
     });
   </script>
 </body>
